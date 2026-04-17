@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR — CMS Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Canvas Particles -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Ambient Orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" onclick="closeMobileMenu()">Work</a>
+  <a href="#skills" onclick="closeMobileMenu()">Skills</a>
+  <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">GR.</a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        Available for Work
+      </div>
+      <h1 class="hero-title">
+        Ghania <em>Rizwan</em><br>
+        <span class="grad">CMS Developer</span>
+      </h1>
+      <p class="hero-desc">
+        Building sleek, high-performance web experiences for quality-driven brands.
+      </p>
+      <div class="hero-ctas">
+        <a href="#work" class="btn-primary">
+          <span>View My Work</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="#contact" class="btn-ghost">
+          <span>Get in Touch</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div> -->
+</section>
+
+<!-- MARQUEE -->
+<!-- <div class="marquee-section">
+  <p class="marquee-label">Platforms &amp; Tools I Master</p>
+  <div class="marquee-track">
+    <div class="marquee-inner" id="marqueeInner"></div>
+  </div>
+</div> -->
+
+<!-- ABOUT  -->
+<div class="about-mini" id="aboutMini">
+  <div class="about-wrapper">
+  
+    <!-- LEFT SIDE (TEXT) -->
+    <div class="about-left">
+      <p class="about-label reveal section-label">ABOUT</p>
+      <h2 class="about-heading section-title reveal">
+        From Concept to <em>Creation</em> 
+      </h2>
+      <p class="about-text reveal">
+        I am a detail-focused developer with hands-on expertise in <b style="color: aliceblue;">WordPress</b>, <b style="color: aliceblue;">Shopify</b>, and <b style="color: aliceblue;">Webflow</b>. I create fast, elegant, and purposeful web experiences, blending creativity, performance, and clean execution in every project I work on.
+      </p>
+    </div>
+
+    <!-- RIGHT SIDE (STATS CARDS) -->
+    <div class="about-right">
+      <div class="about-stats">
+
+        <div class="stat reveal">
+          <h3 class="count" data-target="25">0</h3>
+          <p>Projects Completed</p>
+        </div>
+
+        <div class="stat reveal">
+          <h3><span class="count" data-target="15">0</span></h3>
+          <p>Clients</p>
+        </div>
+
+        <div class="stat reveal">
+          <h3 class="count" data-target="1">0</h3>
+          <p>Years Experience</p>
+        </div>
+
+        <div class="stat reveal">
+          <h3>∞</h3>
+          <p>Ideas Brewed</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="container">
+    <div class="work-header reveal">
+      <div>
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Featured <em>Work</em></h2>
+      </div>
+    </div>
+
+    <!-- Google Sheets Config Notice (shown if not configured) -->
+    <div class="sheet-config-notice reveal" id="sheetNotice" style="display:none">
+      <p>
+        🔗 <strong style="color:var(--text)">Connect your Google Sheet</strong><br><br>
+        Set your <code>SHEET_ID</code> and publish your sheet as JSON to power this portfolio dynamically.<br>
+        <strong style="color:var(--purple-light)">Sheet columns required:</strong> <code>title</code> · <code>description</code> · <code>image</code> · <code>tech</code> · <code>link</code><br><br>
+        <a href="https://developers.google.com/sheets/api" target="_blank">→ Google Sheets API Docs</a>
+        &nbsp;|&nbsp;
+        <a href="https://sheetdb.io" target="_blank">→ SheetDB (no-code integration)</a>
+      </p>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      <div class="projects-status" id="projectsStatus">
+        <div class="spinner"></div>
+        <p>Loading projects...</p>
+      </div>
+    </div>
+
+    <div class="work-toggle-wrap" id="toggleWrap" style="display:none">
+      <button id="toggleProjects" onclick="toggleProjects()">
+        <span id="toggleLabel">View More Projects</span>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="skills-exp-grid">
+      <!-- Skills Column -->
+      <div>
+        <div class="section-label reveal">Expertise</div>
+        <h2 class="section-title reveal">Core <em>Skills</em></h2>
+        <div class="skills-list reveal" id="skillsList"></div>
+      </div>
+
+      <!-- Experience Column -->
+      <div id="experience">
+        <div class="section-label reveal">Journey</div>
+        <h2 class="section-title reveal">Work <em>Experience</em></h2>
+        <div class="timeline reveal" id="timelineEl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="contact-title">Let's Build Something <em>Extraordinary</em></h2>
+      <p class="contact-desc">
+        Have a project in mind? I'm always open to discussing new opportunities, collaborations, and creative challenges.
+      </p>
+      <a href="mailto:ghania.rizwan1@gmail.com" class="contact-email">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+        ghania.rizwan1@gmail.com
+      </a>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/ghania-rizwan/" class="social-btn linkedin">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/ghania-rizwan" class="social-btn github">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="#" class="social-btn twitter">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.668l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter
+        </a>
+        <a href="https://www.instagram.com/selfmadedevelopers/" class="social-btn instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308a10.19 10.19 0 0 0 4.396-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.017-8.04 6.404a10.161 10.161 0 0 0 6.29 2.166 10.19 10.19 0 0 0 4.006-.82zm-9.962-2.404c.26-.48 3.24-5.772 8.54-7.445.136-.045.275-.084.415-.12-.26-.585-.54-1.17-.832-1.74C9.02 11.25 3.69 11.24 3.18 11.24h-.288c0 .012-.002.025-.002.037 0 2.59.984 4.951 2.595 6.727zm7.784-9.18l-.014.003c-.07-.135-.15-.27-.23-.405l.244-.073zm-1.47-2.865c-1.574 2.883-2.41 5.29-2.535 5.63-2.15.665-4.03.685-4.195.684.793-3.555 3.395-6.44 6.73-6.314zM19.7 10.07c-.01-.01-3.134-.9-6.387-.413.338-.676 1.12-2.304 2.044-4.607a10.17 10.17 0 0 1 4.343 5.02zm-5.566-5.776a36.33 36.33 0 0 1-2.038 4.618 32.92 32.92 0 0 0-5.55.72 10.166 10.166 0 0 1 7.588-5.338z"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 <span>Ghania Rizwan</span>. All rights reserved.</p>
+      <p class="footer-right">Built with <span style="color:var(--purple-light)">♥</span> &amp; precision</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
